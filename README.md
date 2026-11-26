@@ -22,10 +22,12 @@ Instead of generating static, uneditable 3D meshes, this workflow orchestrates s
 │ • HITL Execution Review   │                                  │ (OpenCASCADE / Python)   │
 └───────────────────────────┘                                  └──────────────────────────┘
 
-
+```
 ---
 
-Key AI Systems & Integration Patterns
+## Key AI Systems & Integration Patterns
+
+```
 Stateful Multi-Stage Tool Chaining: Moves sequentially from parametric part generation (EV_CoolingPlate), to multi-component assembly (EV_Battery_Integration), to iterative interface refinement (attaching external coolant piping onto existing port bosses) while preserving prior solid states.
 
 Guardrails & Deterministic Execution: Uses workspace instruction rules (config/GEMINI.md), eager MCP tool-schema loading, and exact analytical coordinate constraints to prevent tool-selection drift and geometric hallucinations.
@@ -33,12 +35,13 @@ Guardrails & Deterministic Execution: Uses workspace instruction rules (config/G
 Automated Output Verification: Enforces programmatic post-execution assertions (Shape.isValid(), zero-collision checks, and volume verification at ~2345.74 cm³) alongside visual isometric feedback.
 
 Human-in-the-Loop (HITL) & Local Sandboxing: Every generated Python geometry call requires explicit user approval before execution, and the RPC bridge binds strictly to 127.0.0.1 so proprietary CAD data remains local.
-
+```
 ---
 
-Demo Walkthrough
+## Demo Walkthrough
 (Drag and drop your .mp4 screen recording here directly in the GitHub web editor to embed an auto-playing video.)
 
+```
 Stage 1: Parametric EV Battery Cooling Plate (EV_CoolingPlate)
 Geometry & Specs: Real-scale 480.0 × 300.0 × 24.0 mm Aluminum 6061-T6 base plate with 4 corner mounting holes (Ø16.5 mm), 12 mm corner fillets, and coaxial Ø18.0 mm OD / Ø12.0 mm ID inlet and outlet bosses.
 
@@ -55,8 +58,9 @@ Stage 3: Iterative Interface Refinement (External Coolant Piping)
 Multi-Turn Assembly Modification: Queries the assembled model state to attach external red inlet and outlet coolant piping directly onto the cooling plate port bosses (Ø18.0 mm OD) without disturbing the thermal pad or battery cell stack.
 
 Prompt: prompts/03_coolant_pipe_integration_prompt.md
-
+```
 ---
+```text
 
 freecad-mcp-cad-agent/
 ├── assets/
@@ -75,10 +79,11 @@ freecad-mcp-cad-agent/
 │   ├── 02_battery_integration_prompt.md       # Stage 2 multi-component assembly prompt
 │   └── 03_coolant_pipe_integration_prompt.md # Stage 3 iterative piping refinement prompt
 └── README.md
-
+```
 ---
 
-Quickstart (Reproducing Locally)
+## Quickstart (Reproducing Locally)
+```
 Prerequisites:
 
 Install FreeCAD 1.0+ and the freecad-mcp workbench addon.
@@ -96,3 +101,4 @@ Open FreeCAD, switch the workbench selector to MCP Addon, and click Start RPC Se
 Execute the Pipeline:
 
 Place config/GEMINI.md in your active project folder and run the prompts in prompts/ sequentially.
+```
