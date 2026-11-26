@@ -30,11 +30,11 @@ Instead of generating static, uneditable 3D meshes, this workflow orchestrates s
 
 - Stateful Multi-Stage Tool Chaining: Moves sequentially from parametric part generation (EV_CoolingPlate), to multi-component assembly (EV_Battery_Integration), to iterative interface refinement (attaching external coolant piping onto existing port bosses) while preserving prior solid states.
 
-- Guardrails & Deterministic Execution: Uses workspace instruction rules (config/GEMINI.md), eager MCP tool-schema loading, and exact analytical coordinate constraints to prevent tool-selection drift and geometric hallucinations.
+- Guardrails & Deterministic Execution: Uses workspace instruction rules (`config/GEMINI.md`), eager MCP tool-schema loading, and exact analytical coordinate constraints to prevent tool-selection drift and geometric hallucinations.
 
-- Automated Output Verification: Enforces programmatic post-execution assertions (Shape.isValid(), zero-collision checks, and volume verification at ~2345.74 cm³) alongside visual isometric feedback.
+- Automated Output Verification: Enforces programmatic post-execution assertions (`Shape.isValid()`, zero-collision checks, and volume verification at ~2345.74 cm³) alongside visual isometric feedback.
 
-- Human-in-the-Loop (HITL) & Local Sandboxing: Every generated Python geometry call requires explicit user approval before execution, and the RPC bridge binds strictly to 127.0.0.1 so proprietary CAD data remains local.
+- Human-in-the-Loop (HITL) & Local Sandboxing: Every generated Python geometry call requires explicit user approval before execution, and the RPC bridge binds strictly to `127.0.0.1` so proprietary CAD data remains local.
 
 ---
 
@@ -92,12 +92,12 @@ Prerequisites:
 
 - Configure Your MCP Client:
 
-- Copy config/mcp_config.json into your MCP client configuration file (~/.gemini/config/mcp_config.json for Google Antigravity, or claude_desktop_config.json for Claude Desktop—omit "eager": true when using Claude Desktop).
+- Copy config/mcp_config.json into your MCP client configuration file (~/.gemini/config/mcp_config.json for Google Antigravity, or claude_desktop_config.json for Claude Desktop, omit "eager": true when using Claude Desktop).
 
 - Start the Local RPC Server:
 
-- Open FreeCAD, switch the workbench selector to MCP Addon, and click Start RPC Server (keep remote network access disabled so it listens only on 127.0.0.1).
+- Open FreeCAD, switch the workbench selector to MCP Addon, and click Start RPC Server (keep remote network access disabled so it listens only on `127.0.0.1`).
 
 - Execute the Pipeline:
 
-- Place config/GEMINI.md in your active project folder and run the prompts in prompts/ sequentially.
+- Place `config/GEMINI.md` in your active project folder and run the prompts in prompts/ sequentially.
