@@ -39,7 +39,9 @@ Instead of generating static, uneditable 3D meshes, this workflow orchestrates s
 ---
 
 ## Demo Walkthrough
-(Drag and drop your .mp4 screen recording here directly in the GitHub web editor to embed an auto-playing video.)
+
+https://github.com/user-attachments/assets/389e2355-49cc-43e1-aa24-35e01bd52839
+
 
 
 - Stage 1: Parametric EV Battery Cooling Plate (EV_CoolingPlate)
