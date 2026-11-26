@@ -43,6 +43,7 @@ Instead of generating static, uneditable 3D meshes, this workflow orchestrates s
 
 
 - Stage 1: Parametric EV Battery Cooling Plate (EV_CoolingPlate)
+
 Geometry & Specs: Real-scale 480.0 × 300.0 × 24.0 mm Aluminum 6061-T6 base plate with 4 corner mounting holes (Ø16.5 mm), 12 mm corner fillets, and coaxial Ø18.0 mm OD / Ø12.0 mm ID inlet and outlet bosses.
 
 Fluid Circuit: Continuous 15-pass G1-smooth serpentine channel swept along the midplane (Z = 12.0 mm) and exposed via a centered 360.0 × 240.0 × 9.0 mm recessed battery contact pocket.
@@ -50,11 +51,13 @@ Fluid Circuit: Continuous 15-pass G1-smooth serpentine channel swept along the m
 Prompt & Models: prompts/01_cooling_plate_prompt.md | models/EV_CoolingPlate.step
 
 - Stage 2: 12-Cell Prismatic Battery Module Integration (EV_Battery_Integration)
-Multi-Component Assembly: Queries and references EV_Cooling_Plate_t1 to construct both exploded and seated integration views—aligning the base cooling plate (Z = 0 mm), a translucent 2.0 mm dielectric thermal interface pad (Z_exploded = 55.0 mm), and a 12-cell prismatic battery module (Z_exploded = 90.0 mm) with alternating polarity terminals and 11 copper series busbars.
+
+Multi-Component Assembly: Queries and references EV_Cooling_Plate_t1 to construct both exploded and seated integration views, aligning the base cooling plate (Z = 0 mm), a translucent 2.0 mm dielectric thermal interface pad (Z_exploded = 55.0 mm), and a 12-cell prismatic battery module (Z_exploded = 90.0 mm) with alternating polarity terminals and 11 copper series busbars.
 
 Prompt & Models: prompts/02_battery_integration_prompt.md | models/EV_Battery_Integration.step
 
 - Stage 3: Iterative Interface Refinement (External Coolant Piping)
+
 Multi-Turn Assembly Modification: Queries the assembled model state to attach external red inlet and outlet coolant piping directly onto the cooling plate port bosses (Ø18.0 mm OD) without disturbing the thermal pad or battery cell stack.
 
 Prompt: prompts/03_coolant_pipe_integration_prompt.md
