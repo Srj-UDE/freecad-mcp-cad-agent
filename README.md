@@ -58,9 +58,10 @@ Prompt & Models: prompts/02_battery_integration_prompt.md | models/EV_Battery_In
 Multi-Turn Assembly Modification: Queries the assembled model state to attach external red inlet and outlet coolant piping directly onto the cooling plate port bosses (Ø18.0 mm OD) without disturbing the thermal pad or battery cell stack.
 
 Prompt: prompts/03_coolant_pipe_integration_prompt.md
+
 ---
 ## Folder structure
-
+```text
 freecad-mcp-cad-agent/
 ├── assets/
 │   ├── 01_cooling_plate_iso.png
@@ -78,7 +79,7 @@ freecad-mcp-cad-agent/
 │   ├── 02_battery_integration_prompt.md       # Stage 2 multi-component assembly prompt
 │   └── 03_coolant_pipe_integration_prompt.md # Stage 3 iterative piping refinement prompt
 └── README.md
-
+```
 ---
 
 ## Quickstart (Reproducing Locally)
